@@ -1,5 +1,16 @@
 <resources>
     <string name="app_name">PagoMovilMercantil</string>
-    <!-- TODO: Remove or change this placeholder text -->
+
+
+        <string name="verificar_pago_m_vil">Verificar Pago Móvil</string>
+        <string name="ingresa_los_datos_de_la_transacci_n_para_validarla">Ingresa los datos de la transacción para validarla.</string>
+        <string name="tel_fono_del_cliente">Teléfono del cliente</string>
+        <string name="n_mero_de_referencia">Número de referencia</string>
+        <string name="monto_de_la_operaci_n">Monto de la operación</string>
+        <string name="buscar_transacci_n">Buscar Transacción</string>
+        <string name="logo_del_banco">Logo del Banco</string>
+
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="c_dula_de_identidad">Cédula de Identidad</string>
+    <string name="fecha_de_la_transacci_n">Fecha de la Transacción</string>
 </resources>

@@ -1,6 +1,16 @@
+
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+}
+
+// Carga las propiedades del archivo local.properties
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
 }
 
 android {
@@ -25,6 +35,15 @@ android {
                 "proguard-rules.pro"
             )
         }
+        all {
+            // Nombres corregidos con guion bajo para seguir la convención
+            buildConfigField("String", "MERCANTIL_MERCHANT_ID", "\"${localProperties.getProperty("MERCANTIL_MERCHANTID")}\"")
+            buildConfigField("String", "MERCANTIL_CLIENT_ID", "\"${localProperties.getProperty("MERCANTIL_CLIENTID")}\"")
+            buildConfigField("String", "MERCANTIL_SECRET_KEY", "\"${localProperties.getProperty("MERCANTIL_SECRETKEY")}\"")
+            buildConfigField("String", "MERCANTIL_INTEGRATOR_ID", "\"${localProperties.getProperty("MERCANTIL_INTEGRATORID")}\"")
+            buildConfigField("String", "MERCANTIL_TERMINAL_ID", "\"${localProperties.getProperty("MERCANTIL_TERMINALID")}\"")
+            buildConfigField("String", "MERCANTIL_PHONE_NUMBER", "\"${localProperties.getProperty("MERCANTIL_PHONE_NUMBER")}\"")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -35,7 +54,9 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
+
 
 }
 
@@ -49,20 +70,20 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
     // RETROFIT2
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation("com.squareup.okhttp3:okhttp:4.9.1") // La versión puede variar
-    implementation("com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter:0.8.0")
-    implementation ("com.squareup.okhttp3:logging-interceptor:4.9.1")
+    implementation("com.squareup.okhttp3:okhttp:4.9.3") // Actualizado a una versión más reciente
+    implementation("com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter:1.0.0") // Actualizado
+    implementation ("com.squareup.okhttp3:logging-interceptor:4.9.3") // Actualizado
 
-    dependencies {
-        implementation ("androidx.fragment:fragment-ktx:1.6.1") // Revisa la última versión
-    }
+    // Fragment KTX
+    implementation ("androidx.fragment:fragment-ktx:1.6.2") // He corregido la anidación incorrecta
 
     // Para usar @SerializedName
-    implementation("com.google.code.gson:gson:2.8.9")
+    implementation("com.google.code.gson:gson:2.10.1") // Actualizado
 
     // Convertidor a JSON
-    implementation("com.beust:klaxon:5.5")
+    implementation("com.beust:klaxon:5.6")
 }
